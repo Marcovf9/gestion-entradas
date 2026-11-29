@@ -1,9 +1,9 @@
 <div align="center">
 
-# 🎭 El Deseo de Existir — Venta de entradas
+# 🎭 El Deseo de Existir — Ticketing
 
-**Plataforma de ticketing con plano de butacas interactivo, reservas con vencimiento y panel de administración.**
-Construida y en producción para el show 2026 de [Epifanía Dance](https://www.instagram.com/epifaniadance/) (Sala Mayor de la Facultad de Derecho, UNC — Córdoba, Argentina).
+**A ticketing platform with an interactive seat map, expiring holds and an admin panel.**
+Built and running in production for the 2026 show by [Epifanía Dance](https://www.instagram.com/epifaniadance/) (Sala Mayor, Facultad de Derecho, UNC — Córdoba, Argentina).
 
 [![CI](https://github.com/Marcovf9/gestion-entradas/actions/workflows/ci.yml/badge.svg?branch=produccion)](https://github.com/Marcovf9/gestion-entradas/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
@@ -12,131 +12,131 @@ Construida y en producción para el show 2026 de [Epifanía Dance](https://www.i
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![Render](https://img.shields.io/badge/Deploy-Render-46E3B7?logo=render&logoColor=black)
 
-[**🌐 Ver el sitio en vivo**](https://entradas-frontend.onrender.com) ·
-[**📘 Documentación de la API (Swagger)**](https://entradas-backend.onrender.com/swagger-ui/index.html)
+[**🌐 Live site**](https://entradas-frontend.onrender.com) ·
+[**📘 API docs (Swagger)**](https://entradas-backend.onrender.com/swagger-ui/index.html)
 
-<sub>El sitio corre en el plan gratuito de Render: si nadie lo visitó hace un rato, la primera carga puede tardar cerca de un minuto en despertar.</sub>
+<sub>The site runs on Render's free tier: if nobody has visited for a while, the first load can take about a minute to wake up. The public UI is in Spanish, since that is the audience of the show.</sub>
 
-<img src="docs/screenshots/home-escritorio.jpg" alt="Portada del sitio de venta de entradas" width="860">
+<img src="docs/screenshots/home-escritorio.jpg" alt="Ticketing site landing page" width="860">
 
 </div>
 
 ---
 
-## ¿Qué resuelve?
+## What problem does it solve?
 
-El show tiene 300 butacas con tres categorías de precio y el cobro se coordina por WhatsApp. El sistema permite que **cada persona elija sus butacas en el plano de la sala**, las **reserve por 30 minutos** y avise por WhatsApp con un mensaje ya armado, mientras que **Epifanía confirma el pago desde un panel** y las butacas pasan a vendidas. Si el pago no llega, **las butacas se liberan solas**.
+The show has 300 seats in three price categories, and payment is coordinated over WhatsApp. The system lets **each buyer pick seats on the venue's seat map**, **hold them for 30 minutes** and send a pre-written WhatsApp message, while **the organizers confirm the payment from an admin panel** and the seats become sold. If the payment never arrives, **the seats are released automatically**.
 
-No integra una pasarela de pagos a propósito: el cobro lo coordina la organización directamente con cada persona. Lo que sí garantiza el sistema es que **una butaca nunca se vende dos veces**.
+It deliberately does not integrate a payment gateway: payment is arranged directly between the organization and each buyer. What the system does guarantee is that **a seat is never sold twice**.
 
-## Capturas
+## Screenshots
 
-### Sitio público (mobile-first)
+### Public site (mobile-first)
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/home-celular.jpg" width="230" alt="Portada en celular"><br><sub><b>Portada</b></sub></td>
-    <td align="center"><img src="docs/screenshots/plano-celular-completo.jpg" width="230" alt="Plano completo en celular"><br><sub><b>Plano completo, sin deslizar</b></sub></td>
-    <td align="center"><img src="docs/screenshots/plano-celular-zoom.jpg" width="230" alt="Plano acercado en celular"><br><sub><b>Un toque acerca la zona</b></sub></td>
-    <td align="center"><img src="docs/screenshots/confirmacion-celular.jpg" width="230" alt="Pantalla de reserva con cuenta regresiva"><br><sub><b>Reserva con cuenta regresiva</b></sub></td>
+    <td align="center"><img src="docs/screenshots/home-celular.jpg" width="230" alt="Landing page on mobile"><br><sub><b>Landing page</b></sub></td>
+    <td align="center"><img src="docs/screenshots/plano-celular-completo.jpg" width="230" alt="Full seat map on mobile"><br><sub><b>Full map, no horizontal scroll</b></sub></td>
+    <td align="center"><img src="docs/screenshots/plano-celular-zoom.jpg" width="230" alt="Zoomed seat map on mobile"><br><sub><b>One tap zooms into an area</b></sub></td>
+    <td align="center"><img src="docs/screenshots/confirmacion-celular.jpg" width="230" alt="Reservation screen with countdown"><br><sub><b>Reservation with countdown</b></sub></td>
   </tr>
 </table>
 
-<img src="docs/screenshots/plano-escritorio.jpg" alt="Plano de butacas y resumen de la selección en escritorio" width="860">
+<img src="docs/screenshots/plano-escritorio.jpg" alt="Seat map and selection summary on desktop" width="860">
 
-### Panel de administración
+### Admin panel
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/admin-reservas.jpg" alt="Reservas pendientes de pago"><br><sub><b>Reservas</b>: agrupadas por comprador, con confirmar pago / liberar.</sub></td>
-    <td><img src="docs/screenshots/admin-ventas.jpg" alt="Ventas confirmadas"><br><sub><b>Ventas</b>: búsqueda, anulación y exportación a CSV.</sub></td>
+    <td><img src="docs/screenshots/admin-reservas.jpg" alt="Reservations pending payment"><br><sub><b>Reservations</b>: grouped by buyer, with confirm payment / release.</sub></td>
+    <td><img src="docs/screenshots/admin-ventas.jpg" alt="Confirmed sales"><br><sub><b>Sales</b>: search, cancellation and CSV export.</sub></td>
   </tr>
 </table>
 
 <details>
-<summary>Más capturas: edición de precios y vista previa al compartir el link</summary>
+<summary>More screenshots: price editing and link-sharing preview</summary>
 
-<img src="docs/screenshots/admin-precios.jpg" alt="Edición de categorías y precios" width="640">
+<img src="docs/screenshots/admin-precios.jpg" alt="Category and price editing" width="640">
 
-La tarjeta que se ve al compartir el link por WhatsApp, Instagram o X (Open Graph / Twitter Cards):
+The card shown when the link is shared on WhatsApp, Instagram or X (Open Graph / Twitter Cards):
 
-<img src="docs/screenshots/compartir-link.jpg" alt="Tarjeta de vista previa del link" width="640">
+<img src="docs/screenshots/compartir-link.jpg" alt="Link preview card" width="640">
 
 </details>
 
-> Los nombres y datos de las capturas del panel son ficticios (base de demostración).
+> Names and data in the admin screenshots are fictitious (demo database).
 
-## Funcionalidades
+## Features
 
-**Para quien compra**
-- Plano real de la sala (300 butacas): filas de distinto largo, una fila desplazada medio asiento y una cabina en el medio, dibujado a partir de datos y no de un layout fijo.
-- Selección de hasta 10 butacas con total en vivo, categorías de precio por color y cuántas quedan de cada una.
-- Reserva con validación, vencimiento de 30 minutos y mensaje de WhatsApp pre-armado.
-- La pantalla de la reserva **se sincroniza sola con el servidor**: pasa a "¡Pago confirmado!" cuando el admin confirma, o avisa si se liberó.
-- La disponibilidad se refresca cada 20 segundos y, si otra persona toma una butaca elegida, se quita de la selección avisando.
-- En celular el plano se ve completo de entrada y se acerca al tocar; accesible por teclado y con etiquetas para lectores de pantalla.
+**For buyers**
+- A faithful map of the venue (300 seats): rows of different length, one row offset by half a seat and a control booth in the middle, all drawn from data rather than a hard-coded layout.
+- Select up to 10 seats with a live total, price categories by color and how many seats are left in each.
+- Reservation with validation, a 30-minute expiry and a pre-written WhatsApp message.
+- The reservation screen **syncs itself with the server**: it switches to "Payment confirmed!" when the admin confirms, or warns if the hold was released.
+- Availability refreshes every 20 seconds, and if someone else takes a seat you had selected it is removed from your selection with a notice.
+- On mobile the full map is visible right away and zooms in on tap; keyboard accessible and labeled for screen readers.
 
-**Para quien administra** (`/#/admin`)
-- Login con JWT, cambio de contraseña obligatorio la primera vez.
-- Estadísticas: vendidas, reservadas, disponibles, cobrado y por cobrar.
-- Confirmar pago o liberar **por grupo de butacas** (una reserva de 4 butacas es una sola tarjeta), anular ventas, buscar y exportar la lista de asistentes a CSV.
-- Editar precios, nombres y colores de las categorías, y los datos del evento (fecha, hora, lugar) sin tocar código.
+**For administrators** (`/#/admin`)
+- JWT login, with a mandatory password change on first use.
+- Stats: sold, held, available, collected and pending revenue.
+- Confirm payment or release **per seat group** (a 4-seat reservation is a single card), cancel sales, search and export the attendee list to CSV.
+- Edit category prices, names and colors, and the event details (date, time, venue) without touching code.
 
-## Decisiones técnicas que vale la pena mirar
+## Technical decisions worth a look
 
-| Tema | Qué hice | Por qué |
+| Topic | What I did | Why |
 | --- | --- | --- |
-| **Nunca vender dos veces una butaca** | Lock pesimista (`SELECT … FOR UPDATE`) sobre las butacas pedidas dentro de la transacción de reserva. | Leer y después actualizar no alcanza bajo concurrencia. Hay un test que lanza dos reservas simultáneas de la misma butaca desde dos hilos y verifica que solo una gana. |
-| **Reservas que vencen** | Job programado cada 60 s + chequeo defensivo dentro de la propia reserva. | Una butaca vencida se libera aunque el job no haya corrido todavía. |
-| **Bug de Spring AOP (auto-invocación)** | Un método `@Transactional(REQUIRES_NEW)` llamado desde la misma clase no pasa por el proxy y seguía corriendo en una transacción *read-only*. | Lo detecté probando contra Postgres real (H2 no lo reproducía) y por eso los tests de integración corren contra Postgres. Quedó cubierto con tests de regresión. |
-| **Plano guiado por datos** | Cada butaca guarda su posición (`pos_x`, en medios asientos) y la cabina es un elemento del mapa. | Un cambio de sala o de evento no requiere tocar el frontend. Un test migra desde cero y verifica la geometría (butacas por fila, que nada se pise, posición de la cabina). |
-| **Migraciones versionadas** | Flyway (V1–V4). Los cambios de datos en producción van como migración nueva, nunca editando una anterior. | La V4 (cambio de precios y categoría nueva) se probó desde cero y sobre una base con ventas existentes, y es tolerante a bases sin datos. |
-| **Zona horaria** | Se fija `America/Argentina/Cordoba` y las respuestas incluyen `segundosRestantes`. | Los vencimientos son `LocalDateTime` sin zona y el servidor en la nube corre en UTC: sin esto, la cuenta regresiva salía corrida 3 horas. |
-| **Seguridad** | JWT stateless, contraseñas con BCrypt, validación con Bean Validation, CORS por variable de entorno, rate limit por IP en la reserva y admin inicial por variables de entorno. | Superficie pública mínima: solo lectura del plano y crear reservas; todo lo demás exige token. |
-| **Mobile-first real** | Vista completa del plano con butacas diminutas y "toque para acercar", estado de la reserva sincronizado, sin librerías de UI. | Una captura del sitio en un celular mostraba que se veían 13 de 19 columnas: se rediseñó el plano en base a eso. |
-| **Infra como código** | Un único `render.yaml` (Blueprint) crea la base, la API (Docker) y el sitio estático, y cablea las credenciales de la base. | Recrear todo desde cero lleva minutos y no hay secretos copiados a mano. |
+| **Never sell a seat twice** | Pessimistic lock (`SELECT … FOR UPDATE`) on the requested seats inside the reservation transaction. | Read-then-update is not enough under concurrency. A test fires two simultaneous reservations for the same seat from two threads and verifies that only one wins. |
+| **Expiring holds** | A job scheduled every 60 s plus a defensive check inside the reservation itself. | An expired seat is released even if the job has not run yet. |
+| **Spring AOP self-invocation bug** | A `@Transactional(REQUIRES_NEW)` method called from the same class bypasses the proxy and kept running in a *read-only* transaction. | Found by testing against a real Postgres (H2 did not reproduce it), which is why the integration tests run against Postgres. Covered by regression tests. |
+| **Data-driven seat map** | Each seat stores its position (`pos_x`, in half-seat units) and the booth is a map element. | A new venue or event needs no front-end change. A test migrates from scratch and verifies the geometry (seats per row, no overlaps, booth position). |
+| **Versioned migrations** | Flyway (V1–V4). Production data changes ship as a new migration, never by editing an old one. | V4 (price change and a new category) was tested from scratch and against a database with existing sales, and tolerates empty databases. |
+| **Time zone** | Pins `America/Argentina/Cordoba` and responses include `segundosRestantes` (seconds remaining). | Expirations are zone-less `LocalDateTime`s and the cloud server runs in UTC: without this, the countdown was off by 3 hours. |
+| **Security** | Stateless JWT, BCrypt passwords, Bean Validation, CORS via environment variable, per-IP rate limit on reservations, initial admin from environment variables. | Minimal public surface: only reading the map and creating reservations; everything else requires a token. |
+| **Truly mobile-first** | A full-map view with tiny seats and "tap to zoom", reservation state kept in sync, no UI library. | A screenshot of the site on a phone showed only 13 of 19 columns; the map was redesigned from that. |
+| **Infrastructure as code** | A single `render.yaml` (Blueprint) creates the database, the API (Docker) and the static site, and wires up the database credentials. | Recreating everything from scratch takes minutes and no secrets are copied by hand. |
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-    U["👤 Comprador / Admin<br/>(navegador)"] -->|HTTPS| FE["Frontend React + Vite<br/><i>Render · Static Site</i>"]
-    FE -->|REST + JWT| API["API Spring Boot 3.5<br/><i>Render · Web Service (Docker)</i>"]
+    U["👤 Buyer / Admin<br/>(browser)"] -->|HTTPS| FE["React + Vite frontend<br/><i>Render · Static Site</i>"]
+    FE -->|REST + JWT| API["Spring Boot 3.5 API<br/><i>Render · Web Service (Docker)</i>"]
     API -->|JPA + Flyway| DB[("PostgreSQL 16<br/><i>Render</i>")]
-    API -.->|SMTP opcional| MAIL["✉️ Email de confirmación"]
-    U -.->|"enlace wa.me"| WA["💬 WhatsApp de Epifanía"]
+    API -.->|optional SMTP| MAIL["✉️ Confirmation email"]
+    U -.->|"wa.me link"| WA["💬 Organizer's WhatsApp"]
 ```
 
-### Flujo de una compra
+### Purchase flow
 
 ```mermaid
 sequenceDiagram
-    actor C as Comprador
+    actor C as Buyer
     participant F as Frontend
     participant A as API
     participant D as Postgres
     actor Ad as Admin
 
-    C->>F: Elige butacas y completa sus datos
+    C->>F: Picks seats and fills in their details
     F->>A: POST /api/reservas
-    A->>D: SELECT … FOR UPDATE (bloquea las butacas)
-    A->>D: estado = RESERVADA, vence en 30 min
-    A-->>F: 200 · butacas + segundosRestantes
-    F-->>C: Cuenta regresiva + botón de WhatsApp
-    C->>Ad: Mensaje por WhatsApp y pago
+    A->>D: SELECT … FOR UPDATE (locks the seats)
+    A->>D: estado = RESERVADA, expires in 30 min
+    A-->>F: 200 · seats + segundosRestantes
+    F-->>C: Countdown + WhatsApp button
+    C->>Ad: WhatsApp message and payment
     Ad->>A: POST /api/reservas/confirmar (JWT)
     A->>D: estado = VENDIDA
-    F-->>C: "¡Pago confirmado!" (se actualiza sola)
-    Note over A,D: Si el pago no llega, un job libera la reserva al vencer
+    F-->>C: "Payment confirmed!" (updates itself)
+    Note over A,D: If payment never arrives, a job releases the hold on expiry
 ```
 
-### Modelo de datos
+### Data model
 
 ```mermaid
 erDiagram
-    EVENTOS ||--o{ ZONAS : "tiene categorías"
-    ZONAS ||--o{ BUTACAS : agrupa
-    EVENTOS ||--o{ ELEMENTOS_MAPA : "dibuja en el plano"
+    EVENTOS ||--o{ ZONAS : "has categories"
+    ZONAS ||--o{ BUTACAS : groups
+    EVENTOS ||--o{ ELEMENTOS_MAPA : "drawn on the map"
 
     EVENTOS {
         bigint id PK
@@ -159,7 +159,7 @@ erDiagram
         bigint zona_id FK
         int fila
         int columna
-        int pos_x "posición en medios asientos"
+        int pos_x "position in half-seat units"
         varchar estado "DISPONIBLE · RESERVADA · VENDIDA · BLOQUEADA"
         varchar cliente_nombre
         varchar cliente_dni
@@ -169,132 +169,118 @@ erDiagram
     ELEMENTOS_MAPA {
         bigint id PK
         bigint evento_id FK
-        varchar etiqueta "p. ej. CABINA"
+        varchar etiqueta "e.g. CABINA"
         int fila
         int pos_x
         int ancho
     }
 ```
 
+> Table and field names are in Spanish because the domain and the data are (`butacas` = seats, `zonas` = price categories, `reservas` = reservations).
+
 ## API
 
-La documentación interactiva está en [`/swagger-ui/index.html`](https://entradas-backend.onrender.com/swagger-ui/index.html).
+Interactive docs are at [`/swagger-ui/index.html`](https://entradas-backend.onrender.com/swagger-ui/index.html).
 
-| Método y ruta | Acceso | Descripción |
+| Method and path | Access | Description |
 | --- | --- | --- |
-| `GET /api/eventos` | público | Eventos activos |
-| `GET /api/eventos/{id}/zonas` · `/butacas` · `/elementos` | público | Categorías, butacas con su estado y elementos del plano |
-| `POST /api/reservas` | público · rate limit | Reserva butacas (lock + vencimiento) |
-| `POST /api/auth/login` | público | Devuelve un JWT |
-| `GET /api/reservas/activas?eventoId=` · `/vendidas?eventoId=` | admin | Reservas pendientes y ventas, con datos del comprador |
-| `POST /api/reservas/confirmar` · `/liberar` | admin | Confirmar pago o liberar/anular un grupo de butacas |
-| `POST /api/auth/cambiar-password` | admin | Cambio de contraseña |
-| `PUT /api/admin/eventos/{id}` · `/api/admin/zonas/{id}` | admin | Editar evento y categorías |
-| `GET /api/health` | público | Health check |
+| `GET /api/eventos` | public | Active events |
+| `GET /api/eventos/{id}/zonas` · `/butacas` · `/elementos` | public | Categories, seats with their status, and map elements |
+| `POST /api/reservas` | public · rate limited | Reserve seats (lock + expiry) |
+| `POST /api/auth/login` | public | Returns a JWT |
+| `GET /api/reservas/activas?eventoId=` · `/vendidas?eventoId=` | admin | Pending reservations and sales, with buyer details |
+| `POST /api/reservas/confirmar` · `/liberar` | admin | Confirm payment, or release/cancel a seat group |
+| `POST /api/auth/cambiar-password` | admin | Change password |
+| `PUT /api/admin/eventos/{id}` · `/api/admin/zonas/{id}` | admin | Edit the event and its categories |
+| `GET /api/health` | public | Health check |
 
 ## Stack
 
 - **Backend:** Java 21, Spring Boot 3.5 (Web, Data JPA, Security, Validation, Mail), JJWT, Flyway, springdoc-openapi, Lombok.
-- **Base de datos:** PostgreSQL 16.
-- **Frontend:** React 18, Vite 5, axios. CSS propio, sin librerías de UI.
-- **Calidad:** 26 tests de integración contra Postgres real (JUnit 5 + MockMvc) y GitHub Actions con un servicio de Postgres.
-- **Deploy:** Render (Blueprint) con Docker multi-stage para la API.
+- **Database:** PostgreSQL 16.
+- **Frontend:** React 18, Vite 5, axios. Hand-written CSS, no UI library.
+- **Quality:** 26 integration tests against a real Postgres (JUnit 5 + MockMvc) and GitHub Actions with a Postgres service.
+- **Deploy:** Render (Blueprint) with a multi-stage Docker build for the API.
 
-## Estructura del repositorio
+## Repository layout
 
 ```
-├── backend/                 API Spring Boot
+├── backend/                 Spring Boot API
 │   └── src/main
 │       ├── java/…/entradas  controllers · services · repositories · models · dto · security · config · exception
 │       └── resources/db/migration   V1…V4 (Flyway)
-├── frontend/                Sitio React + Vite
+├── frontend/                React + Vite site
 │   └── src                  components/{public,admin,ui} · hooks · services · utils · styles
-├── docs/screenshots/        Capturas usadas en este README
-├── docker-compose.yml       Postgres para desarrollo local
-├── render.yaml              Infraestructura: base + API + sitio estático
-└── .github/workflows/ci.yml Tests del backend, build del frontend, build de la imagen Docker
+├── docs/screenshots/        Screenshots used in this README
+├── docker-compose.yml       Postgres for local development
+├── render.yaml              Infrastructure: database + API + static site
+└── .github/workflows/ci.yml Backend tests, frontend build, Docker image build
 ```
 
-## Cómo correrlo en tu máquina
+## Running it locally
 
-Requisitos: Java 21, Node 20+ y Docker (o un Postgres propio).
+Requirements: Java 21, Node 20+ and Docker (or your own Postgres).
 
 ```bash
-# 1) Base de datos (Postgres 16 con los datos que espera la app)
+# 1) Database (Postgres 16)
 docker compose up -d
 
-# 2) Backend en http://localhost:8080  (Flyway crea las tablas y carga el evento)
+# 2) Backend on http://localhost:8080  (Flyway creates the tables and loads the event)
 cd backend
-ADMIN_DEFAULT_EMAIL=admin@example.com ADMIN_DEFAULT_PASSWORD=cambiame-ahora ./mvnw spring-boot:run
+ADMIN_DEFAULT_EMAIL=admin@example.com ADMIN_DEFAULT_PASSWORD=change-me-now ./mvnw spring-boot:run
 
-# 3) Frontend en http://localhost:5173
+# 3) Frontend on http://localhost:5173
 cd ../frontend
 npm install
 npm run dev
 ```
 
-- Sitio de venta: `http://localhost:5173` · Administración: `http://localhost:5173/#/admin`.
-- `ADMIN_DEFAULT_*` solo se usan si todavía no existe ningún admin, y el panel obliga a cambiar la contraseña al primer ingreso.
+- Ticket site: `http://localhost:5173` · Admin: `http://localhost:5173/#/admin`.
+- `ADMIN_DEFAULT_*` is only used if no admin exists yet, and the panel forces a password change on first login.
 
 ### Tests
 
-Los tests corren contra Postgres real y **limpian la base** que usen (uno de ellos migra desde cero), así que necesitan una base aparte:
+The tests run against a real Postgres and **wipe the database** they use (one of them migrates from scratch), so they need a separate database:
 
 ```bash
 docker compose exec db createdb -U postgres entradas_test
 cd backend && ./mvnw test
 ```
 
-### Variables de entorno
+### Environment variables
 
-| Variable | Dónde | Para qué | Default |
+| Variable | Where | Purpose | Default |
 | --- | --- | --- | --- |
-| `SPRING_DATASOURCE_URL` *o* `SPRING_DATASOURCE_HOST` / `_PORT` / `_DBNAME` | backend | Conexión a Postgres | `localhost:5432/entradas` |
-| `SPRING_DATASOURCE_USERNAME` / `_PASSWORD` | backend | Credenciales de la base | `postgres` / `postgres` |
-| `JWT_SECRET` | backend | Clave de firma de los tokens (usar un valor largo y aleatorio) | valor de desarrollo |
-| `ADMIN_DEFAULT_EMAIL` / `ADMIN_DEFAULT_PASSWORD` | backend | Admin inicial (solo si no hay ninguno) | — |
-| `CORS_ALLOWED_ORIGINS` | backend | Orígenes permitidos, separados por coma | `http://localhost:5173` |
-| `MAIL_HOST` / `MAIL_PORT` / `MAIL_USERNAME` / `MAIL_PASSWORD` | backend | SMTP para los emails de confirmación (opcional) | desactivado |
-| `VITE_API_URL` | frontend | URL del backend, con `/api` | `http://localhost:8080/api` |
-| `VITE_WHATSAPP_PHONE` | frontend | Número que recibe las reservas (formato internacional) | número de la organización |
-| `VITE_INSTAGRAM_USER` | frontend | Usuario de Instagram del pie de página | `epifaniadance` |
+| `SPRING_DATASOURCE_URL` *or* `SPRING_DATASOURCE_HOST` / `_PORT` / `_DBNAME` | backend | Postgres connection | `localhost:5432/entradas` |
+| `SPRING_DATASOURCE_USERNAME` / `_PASSWORD` | backend | Database credentials | `postgres` / `postgres` |
+| `JWT_SECRET` | backend | Token signing key (use a long random value) | development value |
+| `ADMIN_DEFAULT_EMAIL` / `ADMIN_DEFAULT_PASSWORD` | backend | Initial admin (only if none exists) | — |
+| `CORS_ALLOWED_ORIGINS` | backend | Allowed origins, comma-separated | `http://localhost:5173` |
+| `MAIL_HOST` / `MAIL_PORT` / `MAIL_USERNAME` / `MAIL_PASSWORD` | backend | SMTP for confirmation emails (optional) | disabled |
+| `VITE_API_URL` | frontend | Backend URL, including `/api` | `http://localhost:8080/api` |
+| `VITE_WHATSAPP_PHONE` | frontend | Number that receives reservations (international format) | the organization's number |
+| `VITE_INSTAGRAM_USER` | frontend | Instagram handle shown in the footer | `epifaniadance` |
 
-## Despliegue
+## Deployment
 
-`render.yaml` es un [Blueprint de Render](https://render.com/docs/blueprint-spec): en **New → Blueprint** se conecta el repo y Render crea la base, la API y el sitio, cableando host, usuario y contraseña de la base sin copiar ningún secreto. Solo hay que cargar `JWT_SECRET` y el admin inicial.
+`render.yaml` is a [Render Blueprint](https://render.com/docs/blueprint-spec): under **New → Blueprint** you connect the repo and Render creates the database, the API and the static site, wiring the database host, user and password without copying any secret. You only need to set `JWT_SECRET` and the initial admin.
 
-Flujo de ramas: `feature/*` → PR a `develop` → PR de `develop` a `produccion`. **Render despliega solo desde `produccion`**, y el CI corre en cada push y en los PR hacia `develop` y `produccion`.
+Branch flow: `feature/*` → PR to `develop` → PR from `develop` to `produccion`. **Render deploys only from `produccion`**, and CI runs on every push and on PRs targeting `develop` and `produccion`.
 
-## Limitaciones y próximos pasos
+## Limitations and next steps
 
-- **Sin pasarela de pago:** es una decisión de producto (el cobro se coordina por WhatsApp). Integrar Mercado Pago permitiría confirmar pagos automáticamente.
-- **Frontend sin tests automáticos:** hoy el CI solo verifica que compile. Lo siguiente sería sumar Vitest para la lógica y Playwright para el flujo de compra.
-- **Rate limit en memoria:** alcanza para una instancia; con varias habría que moverlo a Redis o al borde.
-- **Un solo administrador:** suficiente para este caso; un modelo de usuarios y roles sería el paso natural.
-- **Entradas digitales:** hoy se verifica por DNI en la puerta; un código QR por reserva agilizaría el ingreso.
+- **No payment gateway:** a product decision (payment is coordinated over WhatsApp). Integrating Mercado Pago would allow automatic payment confirmation.
+- **No automated frontend tests:** CI currently only checks that it builds. Next would be Vitest for the logic and Playwright for the purchase flow.
+- **In-memory rate limit:** fine for a single instance; with several you would move it to Redis or the edge.
+- **Single administrator:** enough for this case; a users-and-roles model would be the natural next step.
+- **Digital tickets:** attendees are currently checked by national ID at the door; a QR code per reservation would speed up entry.
 
-## Autoría y contacto
+## Author and contact
 
-Desarrollado por **Marco Vergara Faraón** como proyecto real para Epifanía Dance.
+Built by **Marco Vergara Faraón** as a real project for Epifanía Dance.
 
 - 💼 LinkedIn: [marco-vergara-faraon](https://www.linkedin.com/in/marco-vergara-faraon-123bb2172)
 - ✉️ Email: [marco.vf18@gmail.com](mailto:marco.vf18@gmail.com)
 - 🐙 GitHub: [@Marcovf9](https://github.com/Marcovf9)
 
-El código se publica con fines de portfolio; el afiche, el logo y el nombre del espectáculo pertenecen a Epifanía Dance.
-
----
-
-<details>
-<summary><b>🇬🇧 English summary</b></summary>
-
-**El Deseo de Existir** is a production ticketing platform I built for a live dance show in Córdoba, Argentina: an interactive seat map for a 300-seat venue, 30-minute seat holds, WhatsApp-based payment coordination, and an admin panel to confirm payments and manage sales.
-
-- **Back end:** Java 21, Spring Boot 3.5, Spring Security with stateless JWT, PostgreSQL, Flyway migrations, OpenAPI docs.
-- **Front end:** React 18 + Vite, mobile-first, no UI library; the seat map is rendered from data (per-seat positions), so a new venue layout needs no front-end changes.
-- **Correctness:** pessimistic row locks guarantee a seat is never sold twice (covered by a two-thread concurrency test); expired holds are released by a scheduled job; 26 integration tests run against a real PostgreSQL in CI.
-- **Ops:** a single Render Blueprint provisions the database, the Dockerized API and the static site; `develop` → `produccion` branch flow with CI on every push.
-
-Live demo: https://entradas-frontend.onrender.com · API docs: https://entradas-backend.onrender.com/swagger-ui/index.html
-
-</details>
+The code is published for portfolio purposes; the poster, logo and name of the show belong to Epifanía Dance.
