@@ -273,9 +273,15 @@ Flujo de ramas: `feature/*` → PR a `develop` → PR de `develop` a `produccion
 - **Un solo administrador:** suficiente para este caso; un modelo de usuarios y roles sería el paso natural.
 - **Entradas digitales:** hoy se verifica por DNI en la puerta; un código QR por reserva agilizaría el ingreso.
 
-## Autoría y uso
+## Autoría y contacto
 
-Desarrollado por **Marco Vergara** ([@Marcovf9](https://github.com/Marcovf9)) como proyecto real para Epifanía Dance. El código se publica con fines de portfolio; el afiche, el logo y el nombre del espectáculo pertenecen a Epifanía Dance.
+Desarrollado por **Marco Vergara Faraón** como proyecto real para Epifanía Dance.
+
+- 💼 LinkedIn: [marco-vergara-faraon](https://www.linkedin.com/in/marco-vergara-faraon-123bb2172)
+- ✉️ Email: [marco.vf18@gmail.com](mailto:marco.vf18@gmail.com)
+- 🐙 GitHub: [@Marcovf9](https://github.com/Marcovf9)
+
+El código se publica con fines de portfolio; el afiche, el logo y el nombre del espectáculo pertenecen a Epifanía Dance.
 
 ---
 
