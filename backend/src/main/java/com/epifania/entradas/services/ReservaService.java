@@ -143,6 +143,48 @@ public class ReservaService {
     }
 
     /**
+     * Marca como ingresadas las butacas indicadas (todas o ninguna). Solo se
+     * puede ingresar una butaca vendida y una sola vez: si dos personas
+     * controlan la puerta a la vez o se intenta entrar dos veces con la misma
+     * butaca, la segunda llamada falla con un conflicto que lista cuáles ya
+     * habían ingresado.
+     */
+    @Transactional
+    public void marcarIngreso(List<Long> seatIds) {
+        List<Butaca> butacas = obtenerBloqueadas(seatIds);
+        for (Butaca butaca : butacas) {
+            if (butaca.getEstado() != EstadoButaca.VENDIDA) {
+                throw new IllegalArgumentException("La butaca fila " + butaca.getFila()
+                        + ", número " + butaca.getColumna() + " no está vendida");
+            }
+        }
+        List<Long> yaIngresadas = butacas.stream()
+                .filter(b -> b.getIngresoEn() != null)
+                .map(Butaca::getId)
+                .collect(Collectors.toList());
+        if (!yaIngresadas.isEmpty()) {
+            throw new ConflictoReservaException("Alguna de las butacas ya ingresó.", yaIngresadas);
+        }
+        LocalDateTime ahora = LocalDateTime.now();
+        butacas.forEach(b -> b.setIngresoEn(ahora));
+        butacaRepository.saveAll(butacas);
+    }
+
+    /** Deshace un ingreso marcado por error. */
+    @Transactional
+    public void deshacerIngreso(List<Long> seatIds) {
+        List<Butaca> butacas = obtenerBloqueadas(seatIds);
+        for (Butaca butaca : butacas) {
+            if (butaca.getEstado() != EstadoButaca.VENDIDA || butaca.getIngresoEn() == null) {
+                throw new IllegalArgumentException("La butaca fila " + butaca.getFila()
+                        + ", número " + butaca.getColumna() + " no figura como ingresada");
+            }
+        }
+        butacas.forEach(b -> b.setIngresoEn(null));
+        butacaRepository.saveAll(butacas);
+    }
+
+    /**
      * REQUIRES_NEW: esto se llama desde transacciones read-only (ej. al
      * listar butacas), y Postgres rechaza un UPDATE dentro de una
      * transacción read-only. Al abrir su propia transacción de escritura,
@@ -171,6 +213,7 @@ public class ReservaService {
         butaca.setClienteDni(null);
         butaca.setClienteEmail(null);
         butaca.setReservaHasta(null);
+        butaca.setIngresoEn(null);
     }
 
     private boolean esDisponibleAhora(Butaca butaca, LocalDateTime ahora) {
@@ -205,6 +248,7 @@ public class ReservaService {
                 .clienteDni(b.getClienteDni())
                 .clienteEmail(b.getClienteEmail())
                 .reservaHasta(b.getReservaHasta())
+                .ingresoEn(b.getIngresoEn())
                 .segundosRestantes(b.getEstado() == EstadoButaca.RESERVADA && b.getReservaHasta() != null
                         ? Math.max(0, Duration.between(LocalDateTime.now(), b.getReservaHasta()).getSeconds())
                         : null)

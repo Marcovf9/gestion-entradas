@@ -522,3 +522,126 @@
     grid-column: 1 / -1;
   }
 }
+
+/* --- Control de acceso (pestaña Ingreso) ----------------------------------------------------- */
+
+.door-count {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: var(--muted);
+}
+
+.door-count strong {
+  color: var(--navy);
+  font-size: 1.5rem;
+}
+
+.door-count__bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.door-count__bar span {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+  transition: width 0.3s ease;
+}
+
+.door-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.door-card--listo {
+  background: #f1f8f4;
+  border-color: #bfe0cf;
+}
+
+.door-badge {
+  align-self: start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: #7a5a14;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.door-badge--ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #d9efe4;
+  color: var(--ok-dark);
+}
+
+.door-seats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+
+.door-seat {
+  width: 100%;
+  min-height: 56px;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  align-content: center;
+  padding: 8px 6px;
+  border: 2px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--navy);
+  font: inherit;
+  cursor: pointer;
+}
+
+.door-seat__label {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.door-seat__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.door-seat--sel {
+  border-color: var(--ok);
+  background: #e6f5ed;
+}
+
+.door-seat--sel .door-seat__state {
+  color: var(--ok-dark);
+  font-weight: 700;
+}
+
+.door-seat--in {
+  border-color: transparent;
+  background: #d9efe4;
+}
+
+.door-seat--in .door-seat__state {
+  color: var(--ok-dark);
+  font-weight: 700;
+}
+
+.door-seat:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
