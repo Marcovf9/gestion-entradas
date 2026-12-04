@@ -50,4 +50,15 @@ public class ReservaController {
     public void liberar(@Valid @RequestBody ButacasIdsRequestDTO request) {
         reservaService.liberar(request.getSeatIds());
     }
+
+    /** Control de acceso: marca butacas vendidas como ingresadas (una por una, aunque sean de la misma compra). */
+    @PostMapping("/ingreso")
+    public void marcarIngreso(@Valid @RequestBody ButacasIdsRequestDTO request) {
+        reservaService.marcarIngreso(request.getSeatIds());
+    }
+
+    @PostMapping("/ingreso/deshacer")
+    public void deshacerIngreso(@Valid @RequestBody ButacasIdsRequestDTO request) {
+        reservaService.deshacerIngreso(request.getSeatIds());
+    }
 }

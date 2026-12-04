@@ -22,6 +22,8 @@ public class ReservaAdminDTO {
     private String clienteDni;
     private String clienteEmail;
     private LocalDateTime reservaHasta;
+    /** Solo para ventas: cuándo ingresó esta butaca al evento (null si todavía no). */
+    private LocalDateTime ingresoEn;
     /** Solo para reservas (no vendidas): segundos que faltan para que venza. */
     private Long segundosRestantes;
 }

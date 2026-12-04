@@ -133,6 +133,12 @@ export default function VentasTab({ ventas, evento, onCambio }) {
             {anular.butacas.map(etiquetaButaca).join(", ")}). Vuelven a estar disponibles y se borran los datos del
             comprador. Esta acción no se puede deshacer.
           </p>
+          {anular.butacas.some((b) => b.ingresoEn) && (
+            <p>
+              <strong>Atención:</strong> {anular.butacas.filter((b) => b.ingresoEn).length} de estas butacas ya figuran
+              como ingresadas.
+            </p>
+          )}
         </ConfirmDialog>
       )}
     </div>
