@@ -50,4 +50,8 @@ public class Butaca {
 
     @Column(name = "reserva_hasta")
     private LocalDateTime reservaHasta;
+
+    /** Momento en que esta butaca (ya vendida) pasó por la puerta; null si todavía no ingresó. */
+    @Column(name = "ingreso_en")
+    private LocalDateTime ingresoEn;
 }

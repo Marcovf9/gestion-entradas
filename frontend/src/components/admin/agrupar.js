@@ -39,9 +39,9 @@ export const etiquetaButaca = (b) => `F${b.fila}·${b.columna}`;
 /** CSV (separado por ;, con BOM) listo para abrir en Excel con acentos. */
 export function ventasACsv(ventas) {
   const celda = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const filas = [["Nombre", "DNI", "Email", "Fila", "Butaca", "Categoría", "Precio"]];
+  const filas = [["Nombre", "DNI", "Email", "Fila", "Butaca", "Categoría", "Precio", "Ingresó"]];
   ventas.forEach((v) =>
-    filas.push([v.clienteNombre, v.clienteDni, v.clienteEmail, v.fila, v.columna, v.zonaNombre, v.precio])
+    filas.push([v.clienteNombre, v.clienteDni, v.clienteEmail, v.fila, v.columna, v.zonaNombre, v.precio, v.ingresoEn ? "Sí" : ""])
   );
   return "﻿" + filas.map((f) => f.map(celda).join(";")).join("\r\n");
 }

@@ -80,6 +80,7 @@ The card shown when the link is shared on WhatsApp, Instagram or X (Open Graph /
 - JWT login, with a mandatory password change on first use.
 - Stats: sold, held, available, collected and pending revenue.
 - Confirm payment or release **per seat group** (a 4-seat reservation is a single card), cancel sales, search and export the attendee list to CSV.
+- **Door check-in on the day of the show:** look a buyer up by national ID or name, see how many seats they bought, and mark entry **seat by seat** — if 4 of a 5-seat purchase arrive now, mark those 4 and the fifth stays pending for whoever shows up later. A seat can't be checked in twice (the second attempt is rejected, even from another phone), and a mistaken check-in can be undone.
 - Edit category prices, names and colors, and the event details (date, time, venue) without touching code.
 
 ## Technical decisions worth a look
@@ -90,7 +91,7 @@ The card shown when the link is shared on WhatsApp, Instagram or X (Open Graph /
 | **Expiring holds** | A job scheduled every 60 s plus a defensive check inside the reservation itself. | An expired seat is released even if the job has not run yet. |
 | **Spring AOP self-invocation bug** | A `@Transactional(REQUIRES_NEW)` method called from the same class bypasses the proxy and kept running in a *read-only* transaction. | Found by testing against a real Postgres (H2 did not reproduce it), which is why the integration tests run against Postgres. Covered by regression tests. |
 | **Data-driven seat map** | Each seat stores its position (`pos_x`, in half-seat units) and the booth is a map element. | A new venue or event needs no front-end change. A test migrates from scratch and verifies the geometry (seats per row, no overlaps, booth position). |
-| **Versioned migrations** | Flyway (V1–V4). Production data changes ship as a new migration, never by editing an old one. | V4 (price change and a new category) was tested from scratch and against a database with existing sales, and tolerates empty databases. |
+| **Versioned migrations** | Flyway (V1–V5). Production data changes ship as a new migration, never by editing an old one. | V4 (price change and a new category) was tested from scratch and against a database with existing sales, and tolerates empty databases. |
 | **Time zone** | Pins `America/Argentina/Cordoba` and responses include `segundosRestantes` (seconds remaining). | Expirations are zone-less `LocalDateTime`s and the cloud server runs in UTC: without this, the countdown was off by 3 hours. |
 | **Security** | Stateless JWT, BCrypt passwords, Bean Validation, CORS via environment variable, per-IP rate limit on reservations, initial admin from environment variables. | Minimal public surface: only reading the map and creating reservations; everything else requires a token. |
 | **Truly mobile-first** | A full-map view with tiny seats and "tap to zoom", reservation state kept in sync, no UI library. | A screenshot of the site on a phone showed only 13 of 19 columns; the map was redesigned from that. |
@@ -199,7 +200,7 @@ Interactive docs are at [`/swagger-ui/index.html`](https://entradas-backend.onre
 - **Backend:** Java 21, Spring Boot 3.5 (Web, Data JPA, Security, Validation, Mail), JJWT, Flyway, springdoc-openapi, Lombok.
 - **Database:** PostgreSQL 16.
 - **Frontend:** React 18, Vite 5, axios. Hand-written CSS, no UI library.
-- **Quality:** 26 integration tests against a real Postgres (JUnit 5 + MockMvc) and GitHub Actions with a Postgres service.
+- **Quality:** 31 integration tests against a real Postgres (JUnit 5 + MockMvc) and GitHub Actions with a Postgres service.
 - **Deploy:** Render (Blueprint) with a multi-stage Docker build for the API.
 
 ## Repository layout
@@ -208,7 +209,7 @@ Interactive docs are at [`/swagger-ui/index.html`](https://entradas-backend.onre
 ├── backend/                 Spring Boot API
 │   └── src/main
 │       ├── java/…/entradas  controllers · services · repositories · models · dto · security · config · exception
-│       └── resources/db/migration   V1…V4 (Flyway)
+│       └── resources/db/migration   V1…V5 (Flyway)
 ├── frontend/                React + Vite site
 │   └── src                  components/{public,admin,ui} · hooks · services · utils · styles
 ├── docs/screenshots/        Screenshots used in this README
@@ -273,7 +274,7 @@ Branch flow: `feature/*` → PR to `develop` → PR from `develop` to `produccio
 - **No automated frontend tests:** CI currently only checks that it builds. Next would be Vitest for the logic and Playwright for the purchase flow.
 - **In-memory rate limit:** fine for a single instance; with several you would move it to Redis or the edge.
 - **Single administrator:** enough for this case; a users-and-roles model would be the natural next step.
-- **Digital tickets:** attendees are currently checked by national ID at the door; a QR code per reservation would speed up entry.
+- **Digital tickets:** the door check is done by looking the buyer up by national ID; a QR code per seat would make entry faster and work offline.
 
 ## Author and contact
 

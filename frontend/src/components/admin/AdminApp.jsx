@@ -5,6 +5,7 @@ import { formatPrice } from "../../utils/format.js";
 import AdminLogin from "./AdminLogin.jsx";
 import ReservasTab from "./ReservasTab.jsx";
 import VentasTab from "./VentasTab.jsx";
+import IngresoTab from "./IngresoTab.jsx";
 import ZonasTab from "./ZonasTab.jsx";
 import EventoTab from "./EventoTab.jsx";
 import CuentaTab from "./CuentaTab.jsx";
@@ -88,6 +89,7 @@ function Panel({ requiereCambioInicial, onLogout }) {
   const tabs = [
     { id: "reservas", label: "Reservas", badge: cantidadReservas || null },
     { id: "ventas", label: "Ventas", badge: null },
+    { id: "ingreso", label: "Ingreso", badge: null },
     { id: "zonas", label: "Precios" },
     { id: "evento", label: "Evento" },
     { id: "cuenta", label: "Cuenta", alerta: requiereCambio },
@@ -134,13 +136,16 @@ function Panel({ requiereCambioInicial, onLogout }) {
 
         {!loading && !error && evento && (
           <>
-            <section className="stats" aria-label="Resumen de ventas">
-              <Stat label="Vendidas" value={stats.vendidas} tono="ok" />
-              <Stat label="Reservadas" value={stats.reservadas} tono="warn" />
-              <Stat label="Disponibles" value={stats.disponibles} />
-              <Stat label="Cobrado" value={formatPrice(stats.cobrado)} tono="ok" />
-              <Stat label="Por cobrar" value={formatPrice(stats.porCobrar)} tono="warn" />
-            </section>
+            {/* En la pestaña Ingreso (uso en la puerta, desde el celular) la lista va primero. */}
+            {tab !== "ingreso" && (
+              <section className="stats" aria-label="Resumen de ventas">
+                <Stat label="Vendidas" value={stats.vendidas} tono="ok" />
+                <Stat label="Reservadas" value={stats.reservadas} tono="warn" />
+                <Stat label="Disponibles" value={stats.disponibles} />
+                <Stat label="Cobrado" value={formatPrice(stats.cobrado)} tono="ok" />
+                <Stat label="Por cobrar" value={formatPrice(stats.porCobrar)} tono="warn" />
+              </section>
+            )}
 
             {errorListas && <p className="notice notice--warn">{errorListas}</p>}
 
@@ -164,6 +169,7 @@ function Panel({ requiereCambioInicial, onLogout }) {
             <section className="admin__card" role="tabpanel">
               {tab === "reservas" && <ReservasTab reservas={reservas} onCambio={refrescar} />}
               {tab === "ventas" && <VentasTab ventas={ventas} evento={evento} onCambio={refrescar} />}
+              {tab === "ingreso" && <IngresoTab ventas={ventas} onCambio={refrescar} />}
               {tab === "zonas" && <ZonasTab evento={evento} zonas={zonas} onCambio={recargarTodo} />}
               {tab === "evento" && <EventoTab evento={evento} onCambio={recargarTodo} />}
               {tab === "cuenta" && (

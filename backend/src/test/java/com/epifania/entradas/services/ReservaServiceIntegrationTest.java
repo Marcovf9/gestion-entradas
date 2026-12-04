@@ -216,4 +216,79 @@ class ReservaServiceIntegrationTest {
         assertTrue(resultado.getSegundosRestantes() > 29 * 60 && resultado.getSegundosRestantes() <= 30 * 60,
                 "debería ser ~30 minutos, fue " + resultado.getSegundosRestantes());
     }
+
+    // -- Control de acceso: ingreso butaca por butaca ------------------------------------
+
+    /** Compra de tres butacas, ya paga. Devuelve los ids (la primera es butacaDisponibleId). */
+    private List<Long> compraPagaDeTresButacas() {
+        Zona zona = butacaRepository.findById(butacaDisponibleId).orElseThrow().getZona();
+        Long b2 = butacaRepository.save(Butaca.builder().zona(zona).fila(1).columna(2).build()).getId();
+        Long b3 = butacaRepository.save(Butaca.builder().zona(zona).fila(1).columna(3).build()).getId();
+        List<Long> ids = List.of(butacaDisponibleId, b2, b3);
+        reservaService.crearReserva(new ReservaRequestDTO(ids, "Ana", "30111222", "ana@example.com"));
+        reservaService.confirmarPagos(ids);
+        return ids;
+    }
+
+    @Test
+    void unaCompraPuedeIngresarEnPartesButacaPorButaca() {
+        List<Long> ids = compraPagaDeTresButacas();
+
+        // Llegan dos de las tres personas.
+        reservaService.marcarIngreso(ids.subList(0, 2));
+
+        var ventas = reservaService.listarVendidas(eventoId);
+        assertEquals(2, ventas.stream().filter(v -> v.getIngresoEn() != null).count());
+        var pendiente = ventas.stream().filter(v -> v.getId().equals(ids.get(2))).findFirst().orElseThrow();
+        assertNull(pendiente.getIngresoEn());
+
+        // La tercera llega más tarde.
+        reservaService.marcarIngreso(List.of(ids.get(2)));
+        assertTrue(reservaService.listarVendidas(eventoId).stream().allMatch(v -> v.getIngresoEn() != null));
+    }
+
+    @Test
+    void unaButacaNoPuedeIngresarDosVecesYNoSeMarcaNingunaDelLote() {
+        List<Long> ids = compraPagaDeTresButacas();
+        reservaService.marcarIngreso(List.of(ids.get(0)));
+
+        ConflictoReservaException ex = assertThrows(ConflictoReservaException.class,
+                () -> reservaService.marcarIngreso(ids));
+
+        assertEquals(List.of(ids.get(0)), ex.getConflictSeatIds());
+        // Las otras dos no quedaron marcadas: todo o nada.
+        assertNull(butacaRepository.findById(ids.get(1)).orElseThrow().getIngresoEn());
+        assertNull(butacaRepository.findById(ids.get(2)).orElseThrow().getIngresoEn());
+    }
+
+    @Test
+    void soloPuedenIngresarButacasVendidas() {
+        reservaService.crearReserva(new ReservaRequestDTO(
+                List.of(butacaDisponibleId), "Ana", "30111222", "ana@example.com"));
+
+        // Reservada pero sin pagar: no entra.
+        assertThrows(IllegalArgumentException.class, () -> reservaService.marcarIngreso(List.of(butacaDisponibleId)));
+    }
+
+    @Test
+    void sePuedeDeshacerUnIngresoMarcadoPorError() {
+        List<Long> ids = compraPagaDeTresButacas();
+        reservaService.marcarIngreso(List.of(ids.get(0)));
+
+        reservaService.deshacerIngreso(List.of(ids.get(0)));
+
+        assertNull(butacaRepository.findById(ids.get(0)).orElseThrow().getIngresoEn());
+        // Y no se puede deshacer lo que nunca ingresó.
+        assertThrows(IllegalArgumentException.class, () -> reservaService.deshacerIngreso(List.of(ids.get(1))));
+    }
+
+    @Test
+    void anularUnaVentaBorraTambienElIngreso() {
+        List<Long> ids = compraPagaDeTresButacas();
+        reservaService.marcarIngreso(List.of(ids.get(0)));
+
+        reservaService.liberar(ids);
+
+        assertNull(butacaRepository.findById(ids.get(0)).orElseThrow().getIngresoEn());
+    }
 }
